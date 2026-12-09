@@ -1,1 +1,0 @@
-This is MY FIRST Personal Project
