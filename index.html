@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Love Anniversary, Ammu ❤️ | Jagan &amp; Meera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-deep: #1a0913;
+      --card-bg: rgba(42, 16, 32, 0.82);
+      --card-border: rgba(255, 182, 206, 0.25);
+      --rose: #ff5c8a;
+      --rose-soft: #ff9ebb;
+      --blush: #ffe3ec;
+      --gold: #ffd28d;
+      --text-main: #fff6f9;
+      --text-muted: #e6bfd0;
+      --shadow: 0 20px 50px rgba(8, 2, 6, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #3d142c 0%, var(--bg-deep) 65%, #11050c 100%);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 105px;
+    }
+
+    body.surprise-active {
+      overflow: hidden;
+    }
+
+    /* --- FRONT SURPRISE & QUIZ OVERLAY --- */
+    .surprise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #3d142c 0%, #16060f 75%, #0d0308 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      text-align: center;
+      overflow-y: auto;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .surprise-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .surprise-box {
+      background: rgba(42, 16, 32, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 158, 187, 0.35);
+      border-radius: 28px;
+      padding: clamp(1.5rem, 4vw, 2.4rem);
+      max-width: 510px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .surprise-tag {
+      display: inline-block;
+      padding: 0.32rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 92, 138, 0.18);
+      border: 1px solid rgba(255, 158, 187, 0.35);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .surprise-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .surprise-title span {
+      color: var(--rose-soft);
+      font-style: italic;
+    }
+
+    .surprise-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .gif-frame {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 1.35rem;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 158, 187, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .gif-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gif-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.75rem;
+      color: var(--blush);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .gif-frame.broken img { display: none; }
+    .gif-frame.broken .gif-fallback { display: flex; }
+
+    .surprise-timer-wrap {
+      margin-bottom: 0.5rem;
+    }
+
+    .surprise-timer-circle {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 0.45rem;
+      border-radius: 50%;
+      background: rgba(255, 92, 138, 0.16);
+      border: 2px solid var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .surprise-timer-text {
+      font-size: 0.88rem;
+      color: var(--blush);
+    }
+
+    .primary-btn {
+      display: none;
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 0.95rem 1.8rem;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose), #c92a65);
+      box-shadow: 0 12px 28px rgba(255, 92, 138, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn.visible {
+      display: inline-block;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(255, 92, 138, 0.6);
+    }
+
+    /* --- QUIZ DISCLAIMER STAGE --- */
+    .quiz-disclaimer-stage {
+      display: none;
+      text-align: center;
+      padding: 0.5rem 0;
+    }
+
+    .quiz-disclaimer-stage.active {
+      display: block;
+    }
+
+    .quiz-disclaimer-stage h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.4rem);
+      color: #fff;
+      margin-bottom: 0.85rem;
+    }
+
+    .quiz-disclaimer-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 210, 141, 0.45);
+      border-radius: 20px;
+      padding: 1.25rem;
+      margin-bottom: 1.4rem;
+      color: var(--blush);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .quiz-disclaimer-card strong {
+      color: var(--gold);
+    }
+
+    /* --- QUIZ STAGE --- */
+    .quiz-stage {
+      display: none;
+      text-align: left;
+    }
+
+    .quiz-stage.active {
+      display: block;
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .quiz-question {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.5rem, 3.8vw, 1.98rem);
+      line-height: 1.22;
+      color: #fff;
+      margin-bottom: 1.1rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.82rem 1.05rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 182, 206, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .quiz-opt-btn:hover {
+      background: rgba(255, 92, 138, 0.2);
+      border-color: var(--rose-soft);
+      transform: translateX(3px);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: rgba(255, 59, 92, 0.28);
+      border-color: #ff4d6d;
+      color: #ffd6de;
+    }
+
+    .quiz-opt-btn.correct {
+      background: rgba(72, 219, 151, 0.24);
+      border-color: #48db97;
+      color: #e6fff3;
+    }
+
+    .quiz-feedback {
+      min-height: 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--rose-soft);
+      text-align: center;
+    }
+
+    /* --- QUIZ COMPLETE & DODGING OK BUTTON --- */
+    .quiz-complete-stage {
+      display: none;
+      text-align: center;
+      min-height: 250px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 1rem 0 3.5rem;
+    }
+
+    .quiz-complete-stage.active {
+      display: flex;
+    }
+
+    .quiz-complete-stage h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.4rem);
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-complete-stage p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dodging-ok-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.9rem 2.2rem;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose), #c92a65);
+      box-shadow: 0 12px 28px rgba(255, 92, 138, 0.45);
+      cursor: pointer;
+      transition: left 0.22s ease, top 0.22s ease, transform 0.15s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .dodging-ok-btn.moving {
+      position: fixed;
+      z-index: 10001;
+    }
+
+    #partyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10000;
+    }
+
+    #mainSiteContent {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #mainSiteContent.revealed {
+      opacity: 1;
+    }
+
+    /* --- MAIN PAGE STYLES --- */
+    #petalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero, .container { position: relative; z-index: 1; }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.25rem 3rem;
+    }
+
+    .hero-inner { max-width: 780px; }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 92, 138, 0.16);
+      border: 1px solid rgba(255, 158, 187, 0.35);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+      line-height: 1.08;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span { color: var(--rose-soft); font-style: italic; }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 1.6rem;
+    }
+
+    .nickname-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .nick-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      color: var(--blush);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nick-pill:hover { transform: translateY(-2px); border-color: var(--rose-soft); }
+    .nick-pill.active {
+      background: linear-gradient(135deg, var(--rose), #d6336c);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 92, 138, 0.35);
+    }
+
+    .scroll-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose), #c92a65);
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(255, 92, 138, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .scroll-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(255, 92, 138, 0.48); }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      box-shadow: var(--shadow);
+    }
+
+    .section-tag { color: var(--gold); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.45rem; }
+
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.9rem, 4.2vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 1.1rem;
+      color: #fff;
+    }
+
+    .lead { color: var(--blush); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .milestone-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+    .milestone-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 182, 206, 0.14);
+      border-radius: 18px;
+      padding: 1.1rem;
+    }
+
+    .milestone-icon { font-size: 1.45rem; line-height: 1.2; }
+    .milestone-item strong { display: block; color: var(--rose-soft); margin-bottom: 0.25rem; }
+    .milestone-item p { font-size: 0.92rem; color: var(--text-muted); }
+    .memory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+
+    .memory-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 182, 206, 0.16);
+      border-radius: 20px;
+      padding: 1.4rem;
+    }
+
+    .memory-wide { grid-column: 1 / -1; }
+
+    .memory-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 210, 141, 0.12);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+
+    .memory-card h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; color: var(--blush); margin-bottom: 0.55rem; }
+    .memory-card p { color: var(--text-main); font-size: 0.98rem; }
+
+    .highlight-quote {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(255, 182, 206, 0.25);
+      font-style: italic;
+      color: var(--rose-soft);
+      font-weight: 600;
+    }
+
+    .letter-body p { margin-bottom: 1.2rem; font-size: 1rem; }
+
+    .care-box {
+      background: rgba(255, 92, 138, 0.1);
+      border-left: 4px solid var(--rose);
+      border-radius: 0 18px 18px 0;
+      padding: 1.25rem 1.4rem;
+      margin: 1.6rem 0;
+    }
+
+    .care-box h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; color: var(--gold); margin-bottom: 0.45rem; }
+
+    .anniversary-banner {
+      background: linear-gradient(145deg, rgba(255, 92, 138, 0.18), rgba(61, 20, 44, 0.75));
+      border: 1px solid rgba(255, 158, 187, 0.38);
+      border-radius: 22px;
+      padding: 1.6rem;
+      margin: 1.6rem 0;
+    }
+
+    .caps-line { font-size: 1.15rem; color: var(--gold); letter-spacing: 0.02em; }
+    .signoff { margin-top: 1.25rem; font-size: 1.05rem; color: #fff; }
+    .miss-line { display: inline-block; margin-top: 0.45rem; color: var(--rose-soft); }
+
+    .disclaimer-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 210, 141, 0.4);
+      border-radius: 18px;
+      padding: 1.15rem 1.35rem;
+      color: var(--blush);
+      font-size: 0.95rem;
+    }
+
+    .music-dock {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 640px);
+      background: rgba(28, 10, 21, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 158, 187, 0.35);
+      border-radius: 999px;
+      padding: 0.55rem 0.9rem 0.55rem 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      z-index: 20;
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--rose), #c92a65);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1.15rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .music-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex: 1; min-width: 0; }
+
+    .track-title {
+      font-size: 0.84rem;
+      color: var(--blush);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-controls { display: flex; align-items: center; gap: 0.4rem; }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 182, 206, 0.22);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .vol-wrap { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.85rem; }
+    .vol-wrap input { width: 68px; accent-color: var(--rose); cursor: pointer; }
+
+    @media (max-width: 600px) {
+      .music-dock { border-radius: 22px; flex-direction: column; align-items: stretch; padding: 0.75rem; }
+      .music-btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body class="surprise-active">
+
+  <canvas id="partyCanvas" aria-hidden="true"></canvas>
+
+  <!-- FRONT SURPRISE, DISCLAIMER, QUIZ & DODGING OK OVERLAY -->
+  <div class="surprise-overlay" id="surpriseOverlay" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+    <div class="surprise-box">
+
+      <!-- Stage 1: GIF + 5s Countdown -->
+      <div id="introStage">
+        <span class="surprise-tag">A Little Surprise For You ✨</span>
+        <h2 class="surprise-title" id="surpriseTitle">To My Love, <span>Ammu</span> ❤️</h2>
+        <p class="surprise-sub">Something special from Jagan is waiting inside...</p>
+
+        <div class="gif-frame" id="gifFrame">
+          <img
+            src="surprise.gif"
+            alt="Surprise Love GIF"
+            onerror="document.getElementById('gifFrame').classList.add('broken');"
+          />
+          <div class="gif-fallback">
+            <span style="font-size: 2.8rem;">🎁💖</span>
+            <span>Surprise For Ammu</span>
+          </div>
+        </div>
+
+        <div class="surprise-timer-wrap" id="surpriseTimerWrap">
+          <div class="surprise-timer-circle" id="surpriseCount">5</div>
+          <p class="surprise-timer-text">Unlocking in <span id="surpriseSecText">5</span> seconds...</p>
+        </div>
+
+        <button type="button" class="primary-btn" id="firstOkBtn">
+          OK ❤️
+        </button>
+      </div>
+
+      <!-- Stage 2: Quiz Disclaimer Screen -->
+      <div class="quiz-disclaimer-stage" id="quizDisclaimerStage">
+        <span class="surprise-tag">Quick Disclaimer 😂</span>
+        <h3>Before We Start, Ammu...</h3>
+        <div class="quiz-disclaimer-card">
+          <strong>Disclaimer:</strong> The upcoming quiz questions are <strong>only for fun</strong> ❤️! Don't take them too seriously—just smile, pick your answers, and enjoy a little playful test from your Jagan 🥰✨
+        </div>
+        <button type="button" class="primary-btn visible" id="proceedToQuizBtn">
+          Continue to Quiz 💕
+        </button>
+      </div>
+
+      <!-- Stage 3: 5 Romantic Love Quiz Questions -->
+      <div class="quiz-stage" id="quizStage">
+        <div class="quiz-progress">
+          <span id="quizStepLabel">Question 1 of 5</span>
+          <span id="quizScoreLabel">Correct: 0 / 5</span>
+        </div>
+        <h3 class="quiz-question" id="quizQuestion"></h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+
+      <!-- Stage 4: Quiz Complete -> Dodging OK Button -->
+      <div class="quiz-complete-stage" id="quizCompleteStage">
+        <span class="surprise-tag">All 5 Correct! 🎉</span>
+        <h3>Every Heartbeat Led Here, Ammu 💕</h3>
+        <p id="dodgeHintText">Click OK below to open your anniversary surprise...</p>
+        <button type="button" class="dodging-ok-btn" id="finalDodgeOkBtn">
+          OK ❤️
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- REAL CONTENT PAGE -->
+  <div id="mainSiteContent">
+    <canvas id="petalsCanvas" aria-hidden="true"></canvas>
+
+    <audio id="localAudio" loop preload="metadata">
+      <source src="romantic.mp3" type="audio/mpeg" />
+    </audio>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">December 11, 2026 &bull; Stepping Into Year 6 Together</p>
+        <h1 class="hero-title">
+          Happy Love Anniversary, <span>Di Pondati</span> 🫂💕🥹
+        </h1>
+        <p class="hero-subtitle">
+          For <strong>Meera</strong> — my Ammu, Pondati, My Heart, My Queen, Thangoo, Dii &amp; Bubu &mdash; from <strong>Jagan</strong>.
+        </p>
+
+        <div class="nickname-strip" id="nicknameStrip" aria-label="Nicknames for Meera">
+          <button type="button" class="nick-pill active" data-nick="Ammu">Ammu ❤️</button>
+          <button type="button" class="nick-pill" data-nick="Pondati">Pondati 🫂</button>
+          <button type="button" class="nick-pill" data-nick="My Heart">My Heart 🫀</button>
+          <button type="button" class="nick-pill" data-nick="My Queen">My Queen 👑</button>
+          <button type="button" class="nick-pill" data-nick="Thangoo">Thangoo ✨</button>
+          <button type="button" class="nick-pill" data-nick="Dii">Dii 🌸</button>
+          <button type="button" class="nick-pill" data-nick="Bubu">Bubu 😘</button>
+        </div>
+
+        <a href="#memories" class="scroll-btn">Read Our Story &amp; Letter ↓</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel story-origin" id="origin">
+        <div class="section-tag">Chapter 01 &bull; Where It Started</div>
+        <h2>From Instagram Chats to Namakkal</h2>
+        <p class="lead">
+          It started with talking on Instagram, and then our first meet and outing in
+          <strong>Namakkal, near the Namakkal Police Station</strong>. A simple place that became unforgettable because it was with you.
+        </p>
+        <div class="milestone-row">
+          <div class="milestone-item">
+            <span class="milestone-icon">💬</span>
+            <div>
+              <strong>First Spark</strong>
+              <p>Talking on Instagram and discovering how easy it felt to connect.</p>
+            </div>
+          </div>
+          <div class="milestone-item">
+            <span class="milestone-icon">📍</span>
+            <div>
+              <strong>First Meet &amp; Outing</strong>
+              <p>Namakkal, near Namakkal Police Station — the day everything turned real.</p>
+            </div>
+          </div>
+          <div class="milestone-item">
+            <span class="milestone-icon">♾️</span>
+            <div>
+              <strong>6th Year Journey</strong>
+              <p>Stepping into our 6th year together on <strong>2026-12-11</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="memories">
+        <div class="section-tag">Chapter 02 &bull; Cherished Memories</div>
+        <h2>Every Second With You Is My Favourite</h2>
+
+        <div class="memory-grid">
+          <article class="memory-card">
+            <span class="memory-badge">First Meet</span>
+            <h3>Hand on My Shoulder</h3>
+            <p>
+              <span class="dynamic-nick">Ammu</span> ❤️, I still remember the very first time we met. When you put your hand on my shoulder, I felt like I was flying in the sky.
+            </p>
+          </article>
+
+          <article class="memory-card">
+            <span class="memory-badge">First Phone Call</span>
+            <h3>That Evening Call &amp; Your Number</h3>
+            <p>
+              And do you remember our first phone call? We spoke in the evening, and when I asked for your phone number, you were so surprised and shocked! 🥰
+            </p>
+          </article>
+
+          <article class="memory-card memory-wide">
+            <span class="memory-badge">Every Single Moment</span>
+            <h3>No Single Favourite — Because Every Moment Wins</h3>
+            <p>
+              <span class="dynamic-nick">Ammu</span>, these are some of the most beautiful memories I will cherish forever. Honestly, I don't have one particular favourite memory because every single moment I spend with you is special to me. Whether it's a small conversation, a silly laugh, a little fight, or simply being together, every second with you becomes a beautiful memory.
+            </p>
+            <p class="highlight-quote">
+              I don't need to choose my favourite memory, <span class="dynamic-nick">Ammu</span>, because every moment with you is my favourite. ❤️😘
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel letter-section" id="letter">
+        <div class="section-tag">Chapter 03 &bull; From My Heart</div>
+        <h2>To My God-Gifted <span class="dynamic-nick">Ammu</span></h2>
+
+        <div class="letter-body">
+          <p>
+            <span class="dynamic-nick">Ammu</span>, nee enakku truly a God-gifted person di. ❤️ When I'm feeling low, you always stand by my side and give me the strength to move forward. From the day we started loving each other until now, you've been there for me through every situation, whether my decisions were right or wrong. <span class="dynamic-nick">Ammu</span>, I wish to have your love, care, and support throughout my life. I want you to stand beside me forever. 🫂🫀
+          </p>
+
+          <p>
+            There was a time when I had lost interest in living, but you came into my life and gave me a reason to smile again. Now, I have so many dreams, and one of my biggest wishes is to fulfil everything I've promised you and do everything that makes you happy, <span class="dynamic-nick">Ammu</span>. ❤️
+          </p>
+
+          <p>
+            I know I've hurt you many times, <span class="dynamic-nick">Ammu</span>, and I'm genuinely sorry for all those moments. I promise you that I'll always try my best to keep you happy. I'll love you, understand you, respect you, and take care of you the way you deserve. I want to become a better person for myself and for us. I promise I'll always cherish you and never take your love for granted. 🫂❤️
+          </p>
+
+          <p>
+            <span class="dynamic-nick">Ammu</span>, don't ever feel low or lose hope. Don't stop believing in yourself. With all the efforts you're putting in, I'm sure you'll achieve everything you dream of. No matter what happens, I'll always be your biggest supporter and stand beside you. I'll be there to celebrate your happiness, hold your hand during difficult times, and remind you how special you are. I'll never leave your side, <span class="dynamic-nick">Ammu</span>. 🫂🧿
+          </p>
+
+          <div class="care-box">
+            <h3>My Care Note for My Thangoo</h3>
+            <p>
+              And please, take good care of yourself, my Thangoo. Be happy, stay safe, and always be careful. Adjust your dress whenever needed, eat healthy food, get enough rest, and take care of your health. Don't stress yourself too much, okay? I want you to be healthy, happy, and peaceful always. Please follow everything I've told you, my dear <span class="dynamic-nick">Ammu</span>. You're so precious to me. 🫂🫀
+            </p>
+          </div>
+
+          <div class="anniversary-banner">
+            <p class="caps-line"><strong>HAPPY LOVE ANNIVERSARY, DI PONDATI!</strong> 🫂💕🥹</p>
+            <p>
+              Here we are, stepping into the <strong>6th year of our beautiful love journey</strong>, Papa! 🫂💞💖🧿
+            </p>
+            <p>
+              I don't know how to explain how much you mean to me. Every little moment, every memory, every smile, every fight, and every little happiness we've shared has a special place in my heart. We've come this far together, and I wish to create countless more beautiful memories with you.
+            </p>
+            <p>
+              I want to hold your hands through every chapter of life, grow together, achieve our dreams together, and stay together until the very end.
+            </p>
+            <p class="signoff">
+              <strong>Love you so much, di Pondati. Not just today, but always and forever!</strong> 🫂💋😘❤️
+              <br />
+              <span class="miss-line"><strong>Miss You more d pondati😭😔😔😞</strong></span>
+            </p>
+          </div>
+
+          <aside class="disclaimer-box">
+            <strong>Disclaimer 😂:</strong> I have so much more to tell you, <span class="dynamic-nick">Ammu</span>, but I couldn't express everything properly through a message. When we meet, I'll tell you everything from my heart, okay, my Bubu? There's still a lot of love left to express! 🫂🫂❤️
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="music-dock" role="region" aria-label="Romantic background music player">
+      <button type="button" id="playToggleBtn" class="music-btn" aria-pressed="false">
+        <span id="musicIcon">▶</span>
+        <span id="musicStatus">Play Romantic Music</span>
+      </button>
+      <div class="music-meta">
+        <span class="track-title" id="trackTitle">Namakkal Evening Breeze (Soft Piano)</span>
+        <div class="track-controls">
+          <button type="button" id="prevTrackBtn" class="mini-btn" title="Previous melody">⏮</button>
+          <button type="button" id="nextTrackBtn" class="mini-btn" title="Next melody">⏭</button>
+          <label class="vol-wrap" title="Volume">
+            <span>🔊</span>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.45" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- MUSIC PLAYER ---
+    const melodies = [
+      { title: "Namakkal Evening Breeze (Soft Piano)", notes: [261.63, 329.63, 392.0, 493.88, 440.0, 392.0, 329.63, 293.66] },
+      { title: "Pondati's Smile (Warm Rhodes)", notes: [220.0, 261.63, 329.63, 392.0, 349.23, 329.63, 261.63, 246.94] },
+      { title: "Six Years & Forever (Gentle Lullaby)", notes: [293.66, 369.99, 440.0, 587.33, 493.88, 440.0, 369.99, 329.63] }
+    ];
+
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let audioCtx = null;
+    let gainNode = null;
+    let noteTimer = null;
+    let stepIndex = 0;
+
+    const localAudio = document.getElementById("localAudio");
+    const playToggleBtn = document.getElementById("playToggleBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicStatus = document.getElementById("musicStatus");
+    const trackTitle = document.getElementById("trackTitle");
+    const prevTrackBtn = document.getElementById("prevTrackBtn");
+    const nextTrackBtn = document.getElementById("nextTrackBtn");
+    const volumeSlider = document.getElementById("volumeSlider");
+
+    let hasLocalAudio = false;
+    localAudio.addEventListener("canplaythrough", () => {
+      hasLocalAudio = true;
+      trackTitle.textContent = "Custom Track: romantic.mp3";
+    });
+
+    function playSoftNote(freq) {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+          gainNode = audioCtx.createGain();
+          gainNode.gain.value = Number(volumeSlider.value) * 0.16;
+          gainNode.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(1, now + 0.12);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+        osc.connect(noteGain);
+        noteGain.connect(gainNode);
+        osc.start(now);
+        osc.stop(now + 1.5);
+      } catch (_) {}
+    }
+
+    function startSynthLoop() {
+      stopSynthLoop();
+      trackTitle.textContent = melodies[currentTrackIndex].title;
+      const tick = () => {
+        const notes = melodies[currentTrackIndex].notes;
+        playSoftNote(notes[stepIndex % notes.length]);
+        stepIndex += 1;
+        noteTimer = setTimeout(tick, 950);
+      };
+      tick();
+    }
+
+    function stopSynthLoop() {
+      if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; }
+    }
+
+    async function setPlayingState(play) {
+      isPlaying = play;
+      playToggleBtn.setAttribute("aria-pressed", String(isPlaying));
+      if (isPlaying) {
+        musicIcon.textContent = "❚❚";
+        musicStatus.textContent = "Pause Music";
+        if (hasLocalAudio) {
+          localAudio.volume = Number(volumeSlider.value);
+          try { await localAudio.play(); } catch (_) { startSynthLoop(); }
+        } else {
+          startSynthLoop();
+        }
+      } else {
+        musicIcon.textContent = "▶";
+        musicStatus.textContent = "Play Romantic Music";
+        localAudio.pause();
+        stopSynthLoop();
+      }
+    }
+
+    playToggleBtn.addEventListener("click", () => setPlayingState(!isPlaying));
+    prevTrackBtn.addEventListener("click", () => {
+      currentTrackIndex = (currentTrackIndex - 1 + melodies.length) % melodies.length;
+      stepIndex = 0;
+      trackTitle.textContent = hasLocalAudio ? "Custom Track: romantic.mp3" : melodies[currentTrackIndex].title;
+      if (isPlaying && !hasLocalAudio) startSynthLoop();
+    });
+    nextTrackBtn.addEventListener("click", () => {
+      currentTrackIndex = (currentTrackIndex + 1) % melodies.length;
+      stepIndex = 0;
+      trackTitle.textContent = hasLocalAudio ? "Custom Track: romantic.mp3" : melodies[currentTrackIndex].title;
+      if (isPlaying && !hasLocalAudio) startSynthLoop();
+    });
+    volumeSlider.addEventListener("input", (e) => {
+      const vol = Number(e.target.value);
+      localAudio.volume = vol;
+      if (gainNode) gainNode.gain.value = vol * 0.16;
+    });
+
+    // --- PARTY SHOWER ---
+    const partyCanvas = document.getElementById("partyCanvas");
+    const partyCtx = partyCanvas.getContext("2d");
+    let partyParticles = [];
+    let partyAnimId = null;
+
+    function resizePartyCanvas() {
+      partyCanvas.width = window.innerWidth;
+      partyCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizePartyCanvas);
+    resizePartyCanvas();
+
+    function launchPartyShower() {
+      const colors = ["#ff5c8a", "#ffd28d", "#ff9ebb", "#72efdd", "#c77dff", "#fff6f9", "#ff4d6d"];
+      const total = Math.min(190, Math.floor(window.innerWidth / 5) + 90);
+
+      partyParticles = Array.from({ length: total }, () => ({
+        x: Math.random() * partyCanvas.width,
+        y: -20 - Math.random() * (partyCanvas.height * 0.6),
+        w: 7 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: 2.5 + Math.random() * 4.5,
+        angle: Math.random() * Math.PI * 2,
+        vAngle: (Math.random() - 0.5) * 0.22,
+        swing: Math.random() * Math.PI * 2,
+        alpha: 1,
+        isHeart: Math.random() < 0.24
+      }));
+
+      if (partyAnimId) cancelAnimationFrame(partyAnimId);
+
+      function renderParty() {
+        partyCtx.clearRect(0, 0, partyCanvas.width, partyCanvas.height);
+        let activeCount = 0;
+
+        for (const p of partyParticles) {
+          p.swing += 0.06;
+          p.x += p.vx + Math.sin(p.swing) * 1.1;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+
+          if (p.y > partyCanvas.height * 0.72) {
+            p.alpha -= 0.018;
+          }
+
+          if (p.alpha > 0 && p.y < partyCanvas.height + 30) {
+            activeCount += 1;
+            partyCtx.save();
+            partyCtx.globalAlpha = Math.max(0, p.alpha);
+            partyCtx.translate(p.x, p.y);
+            partyCtx.rotate(p.angle);
+            partyCtx.fillStyle = p.color;
+
+            if (p.isHeart) {
+              const s = p.w * 0.55;
+              partyCtx.beginPath();
+              partyCtx.moveTo(0, s * 0.4);
+              partyCtx.bezierCurveTo(-s, -s * 0.4, -s * 1.2, s * 0.8, 0, s * 1.5);
+              partyCtx.bezierCurveTo(s * 1.2, s * 0.8, s, -s * 0.4, 0, s * 0.4);
+              partyCtx.fill();
+            } else {
+              partyCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            }
+            partyCtx.restore();
+          }
+        }
+
+        if (activeCount > 0) {
+          partyAnimId = requestAnimationFrame(renderParty);
+        } else {
+          partyCtx.clearRect(0, 0, partyCanvas.width, partyCanvas.height);
+          partyAnimId = null;
+        }
+      }
+
+      renderParty();
+    }
+
+    // --- INTRO COUNTDOWN -> DISCLAIMER -> 5 ROMANTIC QUIZ QUESTIONS -> DODGING OK -> MAIN PAGE ---
+    const surpriseOverlay = document.getElementById("surpriseOverlay");
+    const introStage = document.getElementById("introStage");
+    const surpriseTimerWrap = document.getElementById("surpriseTimerWrap");
+    const surpriseCount = document.getElementById("surpriseCount");
+    const surpriseSecText = document.getElementById("surpriseSecText");
+    const firstOkBtn = document.getElementById("firstOkBtn");
+
+    const quizDisclaimerStage = document.getElementById("quizDisclaimerStage");
+    const proceedToQuizBtn = document.getElementById("proceedToQuizBtn");
+
+    const quizStage = document.getElementById("quizStage");
+    const quizStepLabel = document.getElementById("quizStepLabel");
+    const quizScoreLabel = document.getElementById("quizScoreLabel");
+    const quizQuestion = document.getElementById("quizQuestion");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizFeedback = document.getElementById("quizFeedback");
+
+    const quizCompleteStage = document.getElementById("quizCompleteStage");
+    const dodgeHintText = document.getElementById("dodgeHintText");
+    const finalDodgeOkBtn = document.getElementById("finalDodgeOkBtn");
+    const mainSiteContent = document.getElementById("mainSiteContent");
+
+    let introSeconds = 5;
+    const introInterval = setInterval(() => {
+      introSeconds -= 1;
+      if (introSeconds > 0) {
+        surpriseCount.textContent = introSeconds;
+        surpriseSecText.textContent = introSeconds;
+      } else {
+        clearInterval(introInterval);
+        surpriseTimerWrap.style.display = "none";
+        firstOkBtn.classList.add("visible");
+      }
+    }, 1000);
+
+    const loveQuizQuestions = [
+      {
+        q: "When you placed your hand on my shoulder at our very first meet, how did my heart feel?",
+        options: [
+          "Like I was flying in the sky ☁️❤️",
+          "Like I was stuck in traffic",
+          "Like I forgot my umbrella"
+        ],
+        answer: "Like I was flying in the sky ☁️❤️",
+        rightMsg: "Flying in the sky with my Ammu ❤️",
+        wrongMsg: "Ayyo no! Think of how magical that touch felt 🥰"
+      },
+      {
+        q: "Where did Jagan and Meera's first real-life meet and outing happen?",
+        options: [
+          "Namakkal, near Namakkal Police Station 📍",
+          "Madurai Meenakshi Temple",
+          "Coimbatore Race Course"
+        ],
+        answer: "Namakkal, near Namakkal Police Station 📍",
+        rightMsg: "Unforgettable Namakkal near Namakkal Police Station 💕",
+        wrongMsg: "Not that spot! Remember where we first met in person 😉"
+      },
+      {
+        q: "What made you so surprised and shocked during our first evening phone call?",
+        options: [
+          "When I asked for your phone number 📞🥰",
+          "When I ordered filter coffee",
+          "When I told a ghost story"
+        ],
+        answer: "When I asked for your phone number 📞🥰",
+        rightMsg: "Haha yes! Your cute shock when I asked for your number 😘",
+        wrongMsg: "Think back to that evening call! 😊"
+      },
+      {
+        q: "Out of every smile, silly laugh, little fight, and quiet moment together, which one is my favourite?",
+        options: [
+          "Every single moment with you is my favourite ❤️😘",
+          "Only when we eat snacks",
+          "Only on Mondays"
+        ],
+        answer: "Every single moment with you is my favourite ❤️😘",
+        rightMsg: "Every second with you wins my heart forever 🫂",
+        wrongMsg: "Every moment with you is special to me, di Pondati ❤️"
+      },
+      {
+        q: "What milestone of our love journey are we stepping into together on December 11, 2026?",
+        options: [
+          "Our 6th year together as Pondati & Jagan ♾️💖",
+          "Our 1st week together",
+          "Our 100th year together"
+        ],
+        answer: "Our 6th year together as Pondati & Jagan ♾️💖",
+        rightMsg: "Stepping into Year 6 together with all my love 🫂💕",
+        wrongMsg: "Count our years together — we're stepping into Year 6! 💖"
+      }
+    ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let currentQIndex = 0;
+    let correctCount = 0;
+    let lockedOption = false;
+
+    function renderQuestion() {
+      lockedOption = false;
+      const item = loveQuizQuestions[currentQIndex];
+      const shuffledOptions = shuffleArray(item.options);
+
+      quizStepLabel.textContent = `Question ${currentQIndex + 1} of ${loveQuizQuestions.length}`;
+      quizScoreLabel.textContent = `Correct: ${correctCount} / ${loveQuizQuestions.length}`;
+      quizQuestion.textContent = item.q;
+      quizFeedback.textContent = "";
+      quizOptions.innerHTML = "";
+
+      shuffledOptions.forEach((optText) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt-btn";
+        btn.textContent = optText;
+        btn.addEventListener("click", () => handleAnswer(optText, btn));
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedText, btnEl) {
+      if (lockedOption) return;
+      const item = loveQuizQuestions[currentQIndex];
+
+      if (selectedText === item.answer) {
+        lockedOption = true;
+        btnEl.classList.add("correct");
+        correctCount += 1;
+        quizScoreLabel.textContent = `Correct: ${correctCount} / ${loveQuizQuestions.length}`;
+        quizFeedback.textContent = item.rightMsg;
+
+        setTimeout(() => {
+          currentQIndex += 1;
+          if (currentQIndex < loveQuizQuestions.length) {
+            renderQuestion();
+          } else {
+            quizStage.classList.remove("active");
+            quizCompleteStage.classList.add("active");
+          }
+        }, 850);
+      } else {
+        btnEl.classList.add("wrong");
+        quizFeedback.textContent = item.wrongMsg;
+        setTimeout(() => btnEl.classList.remove("wrong"), 500);
+      }
+    }
+
+    firstOkBtn.addEventListener("click", () => {
+      introStage.style.display = "none";
+      quizDisclaimerStage.classList.add("active");
+    });
+
+    proceedToQuizBtn.addEventListener("click", () => {
+      quizDisclaimerStage.classList.remove("active");
+      quizStage.classList.add("active");
+      currentQIndex = 0;
+      correctCount = 0;
+      renderQuestion();
+    });
+
+    // Dodging OK button after all 5 questions are answered right
+    let dodgeAttempts = 0;
+    const maxDodges = 4;
+
+    function moveOkButtonRandomly() {
+      const btnW = finalDodgeOkBtn.offsetWidth || 110;
+      const btnH = finalDodgeOkBtn.offsetHeight || 48;
+      const pad = 20;
+      const maxX = Math.max(pad, window.innerWidth - btnW - pad);
+      const maxY = Math.max(pad, window.innerHeight - btnH - pad);
+
+      const randX = pad + Math.random() * (maxX - pad);
+      const randY = pad + Math.random() * (maxY - pad);
+
+      finalDodgeOkBtn.classList.add("moving");
+      finalDodgeOkBtn.style.left = `${randX}px`;
+      finalDodgeOkBtn.style.top = `${randY}px`;
+    }
+
+    function openMainPage() {
+      finalDodgeOkBtn.classList.remove("moving");
+      surpriseOverlay.classList.add("hidden");
+      document.body.classList.remove("surprise-active");
+      mainSiteContent.classList.add("revealed");
+      launchPartyShower();
+      setPlayingState(true);
+    }
+
+    finalDodgeOkBtn.addEventListener("click", (e) => {
+      if (dodgeAttempts < maxDodges) {
+        e.preventDefault();
+        dodgeAttempts += 1;
+        dodgeHintText.textContent =
+          dodgeAttempts < maxDodges
+            ? "Hehe! Catch the OK button first! 😉"
+            : "Okay okay, I'll stop running! Click OK now ❤️";
+        moveOkButtonRandomly();
+      } else {
+        openMainPage();
+      }
+    });
+
+    // --- NICKNAME SWITCHER ---
+    const nickButtons = document.querySelectorAll(".nick-pill");
+    const dynamicNicks = document.querySelectorAll(".dynamic-nick");
+
+    nickButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        nickButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const chosenNick = btn.dataset.nick;
+        dynamicNicks.forEach((el) => { el.textContent = chosenNick; });
+      });
+    });
+
+    // --- FLOATING PETALS ---
+    const canvas = document.getElementById("petalsCanvas");
+    const ctx = canvas.getContext("2d");
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createPetals() {
+      const count = Math.min(36, Math.floor(window.innerWidth / 35));
+      petals = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 4 + Math.random() * 6,
+        speedY: 0.5 + Math.random() * 1.1,
+        drift: (Math.random() - 0.5) * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.25 + Math.random() * 0.45
+      }));
+    }
+
+    function drawPetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of petals) {
+        p.y += p.speedY;
+        p.phase += 0.02;
+        p.x += p.drift + Math.sin(p.phase) * 0.35;
+        if (p.y > canvas.height + 20) {
+          p.y = -15;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = "#ff8fab";
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r, p.r * 0.65, Math.sin(p.phase) * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(drawPetals);
+    }
+
+    window.addEventListener("resize", () => { resizeCanvas(); createPetals(); });
+    resizeCanvas();
+    createPetals();
+    drawPetals();
+  </script>
+</body>
+</html>
