@@ -12,16 +12,18 @@
   />
   <style>
     :root {
-      --bg-deep: #1a0913;
-      --card-bg: rgba(42, 16, 32, 0.82);
-      --card-border: rgba(255, 182, 206, 0.25);
-      --rose: #ff5c8a;
+      --bg-deep: #220915;
+      --card-bg: rgba(56, 18, 37, 0.85);
+      --card-border: rgba(247, 190, 143, 0.28);
+      --rose: #ff4d7d;
+      --rose-deep: #c9184a;
       --rose-soft: #ff9ebb;
-      --blush: #ffe3ec;
-      --gold: #ffd28d;
-      --text-main: #fff6f9;
-      --text-muted: #e6bfd0;
-      --shadow: 0 20px 50px rgba(8, 2, 6, 0.45);
+      --blush: #ffe6ee;
+      --teddy: #f6bd8c;
+      --gold: #ffd48c;
+      --text-main: #fff7fa;
+      --text-muted: #ecc3d3;
+      --shadow: 0 22px 54px rgba(10, 2, 7, 0.52);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +31,10 @@
 
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #3d142c 0%, var(--bg-deep) 65%, #11050c 100%);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255, 77, 125, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(246, 189, 140, 0.18), transparent 44%),
+        radial-gradient(circle at top, #49142f 0%, var(--bg-deep) 65%, #12040b 100%);
       color: var(--text-main);
       line-height: 1.75;
       min-height: 100vh;
@@ -41,12 +46,15 @@
       overflow: hidden;
     }
 
-    /* --- FRONT SURPRISE & QUIZ OVERLAY --- */
+    /* --- FRONT SURPRISE & QUIZ OVERLAY (ROSE & TEDDY BEAR THEME) --- */
     .surprise-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at center, #3d142c 0%, #16060f 75%, #0d0308 100%);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 77, 125, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(246, 189, 140, 0.2), transparent 45%),
+        radial-gradient(circle at center, #48142e 0%, #190610 76%, #0d0207 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -63,24 +71,33 @@
     }
 
     .surprise-box {
-      background: rgba(42, 16, 32, 0.92);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 158, 187, 0.35);
-      border-radius: 28px;
+      background: rgba(52, 17, 36, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(246, 189, 140, 0.4);
+      border-radius: 30px;
       padding: clamp(1.5rem, 4vw, 2.4rem);
-      max-width: 510px;
+      max-width: 520px;
       width: 100%;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.7), 0 0 36px rgba(255, 77, 125, 0.16);
       position: relative;
+    }
+
+    .rose-teddy-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 1.5rem;
+      margin-bottom: 0.55rem;
     }
 
     .surprise-tag {
       display: inline-block;
       padding: 0.32rem 0.95rem;
       border-radius: 999px;
-      background: rgba(255, 92, 138, 0.18);
-      border: 1px solid rgba(255, 158, 187, 0.35);
-      color: var(--gold);
+      background: rgba(255, 77, 125, 0.18);
+      border: 1px solid rgba(246, 189, 140, 0.38);
+      color: var(--teddy);
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -111,10 +128,10 @@
       width: 200px;
       height: 200px;
       margin: 0 auto 1.35rem;
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
-      border: 2px solid rgba(255, 158, 187, 0.4);
-      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(246, 189, 140, 0.45);
+      background: linear-gradient(145deg, rgba(255, 77, 125, 0.16), rgba(246, 189, 140, 0.14));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -152,8 +169,8 @@
       height: 58px;
       margin: 0 auto 0.45rem;
       border-radius: 50%;
-      background: rgba(255, 92, 138, 0.16);
-      border: 2px solid var(--rose);
+      background: rgba(255, 77, 125, 0.18);
+      border: 2px solid var(--teddy);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -177,8 +194,8 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: #fff;
-      background: linear-gradient(135deg, var(--rose), #c92a65);
-      box-shadow: 0 12px 28px rgba(255, 92, 138, 0.45);
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      box-shadow: 0 12px 28px rgba(255, 77, 125, 0.45);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -189,7 +206,7 @@
 
     .primary-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(255, 92, 138, 0.6);
+      box-shadow: 0 16px 36px rgba(255, 77, 125, 0.6);
     }
 
     /* --- QUIZ DISCLAIMER STAGE --- */
@@ -211,8 +228,8 @@
     }
 
     .quiz-disclaimer-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px dashed rgba(255, 210, 141, 0.45);
+      background: rgba(246, 189, 140, 0.08);
+      border: 1px dashed rgba(246, 189, 140, 0.5);
       border-radius: 20px;
       padding: 1.25rem;
       margin-bottom: 1.4rem;
@@ -222,7 +239,27 @@
     }
 
     .quiz-disclaimer-card strong {
+      color: var(--teddy);
+    }
+
+    /* --- LAST QUESTION BRIDGE PAGE (2 SEC WAIT) --- */
+    .last-question-interlude {
+      display: none;
+      text-align: center;
+      padding: 2rem 0.75rem;
+      animation: fadePop 0.35s ease;
+    }
+
+    .last-question-interlude.active {
+      display: block;
+    }
+
+    .last-question-interlude p {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.55rem, 4.2vw, 2.15rem);
+      line-height: 1.35;
       color: var(--gold);
+      font-weight: 600;
     }
 
     /* --- QUIZ STAGE --- */
@@ -235,24 +272,21 @@
       display: block;
     }
 
-    .quiz-progress {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .quiz-step-label {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 0.65rem;
+      color: var(--teddy);
+      margin-bottom: 0.5rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
 
     .quiz-question {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.5rem, 3.8vw, 1.98rem);
-      line-height: 1.22;
+      font-size: clamp(1.42rem, 3.6vw, 1.85rem);
+      line-height: 1.25;
       color: #fff;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
     }
 
     .quiz-options {
@@ -267,7 +301,7 @@
       text-align: left;
       padding: 0.82rem 1.05rem;
       border-radius: 16px;
-      border: 1px solid rgba(255, 182, 206, 0.25);
+      border: 1px solid rgba(246, 189, 140, 0.28);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-main);
       font-family: inherit;
@@ -278,8 +312,8 @@
     }
 
     .quiz-opt-btn:hover {
-      background: rgba(255, 92, 138, 0.2);
-      border-color: var(--rose-soft);
+      background: rgba(255, 77, 125, 0.22);
+      border-color: var(--teddy);
       transform: translateX(3px);
     }
 
@@ -295,9 +329,43 @@
       color: #e6fff3;
     }
 
+    /* Emoji Reaction Box inside Quiz */
+    .emoji-reaction-box {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.9rem;
+      border-radius: 18px;
+      background: rgba(246, 189, 140, 0.09);
+      border: 1px solid rgba(246, 189, 140, 0.35);
+      text-align: center;
+      animation: fadePop 0.3s ease;
+    }
+
+    .emoji-reaction-box.show {
+      display: block;
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .reaction-emoji-display {
+      font-size: 3rem;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+      display: inline-block;
+      animation: emojiPulse 0.85s ease infinite;
+    }
+
+    @keyframes emojiPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.14) rotate(-4deg); }
+    }
+
     .quiz-feedback {
       min-height: 1.4rem;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--rose-soft);
       text-align: center;
@@ -340,8 +408,8 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: #fff;
-      background: linear-gradient(135deg, var(--rose), #c92a65);
-      box-shadow: 0 12px 28px rgba(255, 92, 138, 0.45);
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      box-shadow: 0 12px 28px rgba(255, 77, 125, 0.45);
       cursor: pointer;
       transition: left 0.22s ease, top 0.22s ease, transform 0.15s ease;
       position: relative;
@@ -398,9 +466,9 @@
       display: inline-block;
       padding: 0.4rem 1rem;
       border-radius: 999px;
-      background: rgba(255, 92, 138, 0.16);
-      border: 1px solid rgba(255, 158, 187, 0.35);
-      color: var(--gold);
+      background: rgba(255, 77, 125, 0.18);
+      border: 1px solid rgba(246, 189, 140, 0.42);
+      color: var(--teddy);
       font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 0.04em;
@@ -444,27 +512,27 @@
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .nick-pill:hover { transform: translateY(-2px); border-color: var(--rose-soft); }
+    .nick-pill:hover { transform: translateY(-2px); border-color: var(--teddy); }
     .nick-pill.active {
-      background: linear-gradient(135deg, var(--rose), #d6336c);
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
       border-color: transparent;
       color: #fff;
-      box-shadow: 0 8px 20px rgba(255, 92, 138, 0.35);
+      box-shadow: 0 8px 20px rgba(255, 77, 125, 0.35);
     }
 
     .scroll-btn {
       display: inline-block;
       text-decoration: none;
       color: #fff;
-      background: linear-gradient(135deg, var(--rose), #c92a65);
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
       padding: 0.85rem 1.7rem;
       border-radius: 999px;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(255, 92, 138, 0.35);
+      box-shadow: 0 12px 28px rgba(255, 77, 125, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .scroll-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(255, 92, 138, 0.48); }
+    .scroll-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(255, 77, 125, 0.48); }
 
     .container {
       max-width: 900px;
@@ -484,7 +552,13 @@
       box-shadow: var(--shadow);
     }
 
-    .section-tag { color: var(--gold); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.45rem; }
+    .romantic-heading-note {
+      color: var(--teddy);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
 
     h2 {
       font-family: "Cormorant Garamond", Georgia, serif;
@@ -502,7 +576,7 @@
       gap: 0.85rem;
       align-items: flex-start;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 182, 206, 0.14);
+      border: 1px solid rgba(246, 189, 140, 0.18);
       border-radius: 18px;
       padding: 1.1rem;
     }
@@ -514,7 +588,7 @@
 
     .memory-card {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 182, 206, 0.16);
+      border: 1px solid rgba(246, 189, 140, 0.2);
       border-radius: 20px;
       padding: 1.4rem;
     }
@@ -525,8 +599,8 @@
       display: inline-block;
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--gold);
-      background: rgba(255, 210, 141, 0.12);
+      color: var(--teddy);
+      background: rgba(246, 189, 140, 0.14);
       padding: 0.25rem 0.7rem;
       border-radius: 999px;
       margin-bottom: 0.7rem;
@@ -538,7 +612,7 @@
     .highlight-quote {
       margin-top: 1rem;
       padding-top: 1rem;
-      border-top: 1px dashed rgba(255, 182, 206, 0.25);
+      border-top: 1px dashed rgba(246, 189, 140, 0.28);
       font-style: italic;
       color: var(--rose-soft);
       font-weight: 600;
@@ -547,18 +621,18 @@
     .letter-body p { margin-bottom: 1.2rem; font-size: 1rem; }
 
     .care-box {
-      background: rgba(255, 92, 138, 0.1);
-      border-left: 4px solid var(--rose);
+      background: rgba(255, 77, 125, 0.12);
+      border-left: 4px solid var(--teddy);
       border-radius: 0 18px 18px 0;
       padding: 1.25rem 1.4rem;
       margin: 1.6rem 0;
     }
 
-    .care-box h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; color: var(--gold); margin-bottom: 0.45rem; }
+    .care-box h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; color: var(--teddy); margin-bottom: 0.45rem; }
 
     .anniversary-banner {
-      background: linear-gradient(145deg, rgba(255, 92, 138, 0.18), rgba(61, 20, 44, 0.75));
-      border: 1px solid rgba(255, 158, 187, 0.38);
+      background: linear-gradient(145deg, rgba(255, 77, 125, 0.2), rgba(71, 20, 46, 0.8));
+      border: 1px solid rgba(246, 189, 140, 0.42);
       border-radius: 22px;
       padding: 1.6rem;
       margin: 1.6rem 0;
@@ -568,13 +642,13 @@
     .signoff { margin-top: 1.25rem; font-size: 1.05rem; color: #fff; }
     .miss-line { display: inline-block; margin-top: 0.45rem; color: var(--rose-soft); }
 
-    .disclaimer-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(255, 210, 141, 0.4);
-      border-radius: 18px;
-      padding: 1.15rem 1.35rem;
+    .disclaimer-panel {
+      background: rgba(246, 189, 140, 0.08);
+      border: 1px dashed rgba(246, 189, 140, 0.45);
+      border-radius: 22px;
+      padding: 1.25rem 1.45rem;
       color: var(--blush);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .music-dock {
@@ -583,9 +657,9 @@
       left: 50%;
       transform: translateX(-50%);
       width: min(94vw, 640px);
-      background: rgba(28, 10, 21, 0.92);
+      background: rgba(31, 10, 22, 0.93);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 158, 187, 0.35);
+      border: 1px solid rgba(246, 189, 140, 0.35);
       border-radius: 999px;
       padding: 0.55rem 0.9rem 0.55rem 0.6rem;
       display: flex;
@@ -600,7 +674,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: linear-gradient(135deg, var(--rose), #c92a65);
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
       color: #fff;
       border: none;
       border-radius: 999px;
@@ -653,7 +727,8 @@
 
       <!-- Stage 1: GIF + 5s Countdown -->
       <div id="introStage">
-        <span class="surprise-tag">A Little Surprise For You ✨</span>
+        <div class="rose-teddy-row" aria-hidden="true">🌹🧸🌹</div>
+        <span class="surprise-tag">Rose &amp; Teddy Bear Surprise ✨</span>
         <h2 class="surprise-title" id="surpriseTitle">To My Love, <span>Ammu</span> ❤️</h2>
         <p class="surprise-sub">Something special from Jagan is waiting inside...</p>
 
@@ -664,7 +739,7 @@
             onerror="document.getElementById('gifFrame').classList.add('broken');"
           />
           <div class="gif-fallback">
-            <span style="font-size: 2.8rem;">🎁💖</span>
+            <span style="font-size: 2.6rem;">🌹🧸</span>
             <span>Surprise For Ammu</span>
           </div>
         </div>
@@ -681,6 +756,7 @@
 
       <!-- Stage 2: Quiz Disclaimer Screen -->
       <div class="quiz-disclaimer-stage" id="quizDisclaimerStage">
+        <div class="rose-teddy-row" aria-hidden="true">🌹🧸🌹</div>
         <span class="surprise-tag">Quick Disclaimer 😂</span>
         <h3>Before We Start, Ammu...</h3>
         <div class="quiz-disclaimer-card">
@@ -691,20 +767,28 @@
         </button>
       </div>
 
-      <!-- Stage 3: 5 Romantic Love Quiz Questions -->
+      <!-- Stage 2.5: 2-Second Romantic Interlude Before Question 5 -->
+      <div class="last-question-interlude" id="lastQuestionInterlude">
+        <div class="rose-teddy-row" aria-hidden="true">🌹🧸🌹</div>
+        <p>💖 One last question, my love — this is our final romantic question before your surprise opens! ✨</p>
+      </div>
+
+      <!-- Stage 3: Romantic Love Quiz Questions -->
       <div class="quiz-stage" id="quizStage">
-        <div class="quiz-progress">
-          <span id="quizStepLabel">Question 1 of 5</span>
-          <span id="quizScoreLabel">Correct: 0 / 5</span>
-        </div>
+        <div class="quiz-step-label" id="quizStepLabel">🌹 Question 1 🧸</div>
         <h3 class="quiz-question" id="quizQuestion"></h3>
         <div class="quiz-options" id="quizOptions"></div>
-        <div class="quiz-feedback" id="quizFeedback"></div>
+
+        <div class="emoji-reaction-box" id="emojiReactionBox">
+          <div class="reaction-emoji-display" id="reactionEmojiDisplay">🥰😘</div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
       </div>
 
       <!-- Stage 4: Quiz Complete -> Dodging OK Button -->
       <div class="quiz-complete-stage" id="quizCompleteStage">
-        <span class="surprise-tag">All 5 Correct! 🎉</span>
+        <div class="rose-teddy-row" aria-hidden="true">🌹🧸🌹</div>
+        <span class="surprise-tag">Quiz Complete! 🎉</span>
         <h3>Every Heartbeat Led Here, Ammu 💕</h3>
         <p id="dodgeHintText">Click OK below to open your anniversary surprise...</p>
         <button type="button" class="dodging-ok-btn" id="finalDodgeOkBtn">
@@ -725,7 +809,7 @@
 
     <header class="hero">
       <div class="hero-inner">
-        <p class="eyebrow">December 11, 2026 &bull; Stepping Into Year 6 Together</p>
+        <p class="eyebrow">🌹 December 11, 2026 &bull; Stepping Into Year 6 Together 🧸</p>
         <h1 class="hero-title">
           Happy Love Anniversary, <span>Di Pondati</span> 🫂💕🥹
         </h1>
@@ -748,8 +832,12 @@
     </header>
 
     <main class="container">
+      <aside class="disclaimer-panel">
+        <strong>Disclaimer 😂:</strong> I have so much more to tell you, <span class="dynamic-nick">Ammu</span>, but I couldn't express everything properly through a message. When we meet, I'll tell you everything from my heart, okay, my Bubu? There's still a lot of love left to express! 🫂🫂❤️
+      </aside>
+
       <section class="panel story-origin" id="origin">
-        <div class="section-tag">Chapter 01 &bull; Where It Started</div>
+        <p class="romantic-heading-note">🌹 Where Our Hearts First Met 🧸</p>
         <h2>From Instagram Chats to Namakkal</h2>
         <p class="lead">
           It started with talking on Instagram, and then our first meet and outing in
@@ -781,7 +869,7 @@
       </section>
 
       <section class="panel" id="memories">
-        <div class="section-tag">Chapter 02 &bull; Cherished Memories</div>
+        <p class="romantic-heading-note">🌹 Moments That Steal My Heart 🧸</p>
         <h2>Every Second With You Is My Favourite</h2>
 
         <div class="memory-grid">
@@ -815,7 +903,7 @@
       </section>
 
       <section class="panel letter-section" id="letter">
-        <div class="section-tag">Chapter 03 &bull; From My Heart</div>
+        <p class="romantic-heading-note">🌹 A Letter From My Heart to Yours 🧸</p>
         <h2>To My God-Gifted <span class="dynamic-nick">Ammu</span></h2>
 
         <div class="letter-body">
@@ -859,10 +947,6 @@
               <span class="miss-line"><strong>Miss You more d pondati😭😔😔😞</strong></span>
             </p>
           </div>
-
-          <aside class="disclaimer-box">
-            <strong>Disclaimer 😂:</strong> I have so much more to tell you, <span class="dynamic-nick">Ammu</span>, but I couldn't express everything properly through a message. When we meet, I'll tell you everything from my heart, okay, my Bubu? There's still a lot of love left to express! 🫂🫂❤️
-          </aside>
         </div>
       </section>
     </main>
@@ -873,7 +957,7 @@
         <span id="musicStatus">Play Romantic Music</span>
       </button>
       <div class="music-meta">
-        <span class="track-title" id="trackTitle">Namakkal Evening Breeze (Soft Piano)</span>
+        <span class="track-title" id="trackTitle">Rose Petals &amp; Teddy Waltz (Romantic)</span>
         <div class="track-controls">
           <button type="button" id="prevTrackBtn" class="mini-btn" title="Previous melody">⏮</button>
           <button type="button" id="nextTrackBtn" class="mini-btn" title="Next melody">⏭</button>
@@ -887,9 +971,9 @@
   </div>
 
   <script>
-    // --- MUSIC PLAYER ---
+    // --- ROMANTIC MUSIC PLAYER ---
     const melodies = [
-      { title: "Namakkal Evening Breeze (Soft Piano)", notes: [261.63, 329.63, 392.0, 493.88, 440.0, 392.0, 329.63, 293.66] },
+      { title: "Rose Petals & Teddy Waltz (Romantic)", notes: [261.63, 329.63, 392.0, 493.88, 440.0, 392.0, 329.63, 293.66] },
       { title: "Pondati's Smile (Warm Rhodes)", notes: [220.0, 261.63, 329.63, 392.0, 349.23, 329.63, 261.63, 246.94] },
       { title: "Six Years & Forever (Gentle Lullaby)", notes: [293.66, 369.99, 440.0, 587.33, 493.88, 440.0, 369.99, 329.63] }
     ];
@@ -1011,7 +1095,7 @@
     resizePartyCanvas();
 
     function launchPartyShower() {
-      const colors = ["#ff5c8a", "#ffd28d", "#ff9ebb", "#72efdd", "#c77dff", "#fff6f9", "#ff4d6d"];
+      const colors = ["#ff4d7d", "#f6bd8c", "#ff9ebb", "#ffd48c", "#ff758f", "#ffe6ee", "#ffb3c6"];
       const total = Math.min(190, Math.floor(window.innerWidth / 5) + 90);
 
       partyParticles = Array.from({ length: total }, () => ({
@@ -1026,7 +1110,7 @@
         vAngle: (Math.random() - 0.5) * 0.22,
         swing: Math.random() * Math.PI * 2,
         alpha: 1,
-        isHeart: Math.random() < 0.24
+        isHeart: Math.random() < 0.26
       }));
 
       if (partyAnimId) cancelAnimationFrame(partyAnimId);
@@ -1078,7 +1162,7 @@
       renderParty();
     }
 
-    // --- INTRO COUNTDOWN -> DISCLAIMER -> 5 ROMANTIC QUIZ QUESTIONS -> DODGING OK -> MAIN PAGE ---
+    // --- INTRO COUNTDOWN -> DISCLAIMER -> Q1-Q4 -> 2S LAST-QUESTION PAGE -> Q5 -> DODGING OK -> MAIN PAGE ---
     const surpriseOverlay = document.getElementById("surpriseOverlay");
     const introStage = document.getElementById("introStage");
     const surpriseTimerWrap = document.getElementById("surpriseTimerWrap");
@@ -1089,11 +1173,14 @@
     const quizDisclaimerStage = document.getElementById("quizDisclaimerStage");
     const proceedToQuizBtn = document.getElementById("proceedToQuizBtn");
 
+    const lastQuestionInterlude = document.getElementById("lastQuestionInterlude");
+
     const quizStage = document.getElementById("quizStage");
     const quizStepLabel = document.getElementById("quizStepLabel");
-    const quizScoreLabel = document.getElementById("quizScoreLabel");
     const quizQuestion = document.getElementById("quizQuestion");
     const quizOptions = document.getElementById("quizOptions");
+    const emojiReactionBox = document.getElementById("emojiReactionBox");
+    const reactionEmojiDisplay = document.getElementById("reactionEmojiDisplay");
     const quizFeedback = document.getElementById("quizFeedback");
 
     const quizCompleteStage = document.getElementById("quizCompleteStage");
@@ -1116,61 +1203,67 @@
 
     const loveQuizQuestions = [
       {
-        q: "When you placed your hand on my shoulder at our very first meet, how did my heart feel?",
+        q: "On our very first bike ride together, where did you place your hand while we rode?",
         options: [
-          "Like I was flying in the sky ☁️❤️",
-          "Like I was stuck in traffic",
-          "Like I forgot my umbrella"
+          "On your shoulder",
+          "On your hip",
+          "Didn't hold anywhere"
         ],
-        answer: "Like I was flying in the sky ☁️❤️",
-        rightMsg: "Flying in the sky with my Ammu ❤️",
-        wrongMsg: "Ayyo no! Think of how magical that touch felt 🥰"
+        answer: "On your shoulder",
+        rightMsg: "Right on my shoulder — my heart felt like it was flying 🥰😘",
+        wrongMsg: "Ayyo no! Think back to our first bike ride together 😭"
       },
       {
-        q: "Where did Jagan and Meera's first real-life meet and outing happen?",
+        q: "Whenever we go out on a date, which place is closest to your heart?",
         options: [
-          "Namakkal, near Namakkal Police Station 📍",
-          "Madurai Meenakshi Temple",
-          "Coimbatore Race Course"
+          "Temple date",
+          "Food date",
+          "Talking in the car"
         ],
-        answer: "Namakkal, near Namakkal Police Station 📍",
-        rightMsg: "Unforgettable Namakkal near Namakkal Police Station 💕",
-        wrongMsg: "Not that spot! Remember where we first met in person 😉"
+        answer: "Temple date",
+        rightMsg: "Temple dates together are so peaceful and blessed 🥰😘",
+        wrongMsg: "Not quite! Which date spot means the most? 😭"
       },
       {
-        q: "What made you so surprised and shocked during our first evening phone call?",
+        q: "For our movie date, which film did we watch together?",
         options: [
-          "When I asked for your phone number 📞🥰",
-          "When I ordered filter coffee",
-          "When I told a ghost story"
+          "With Love",
+          "Love Today",
+          "Youth"
         ],
-        answer: "When I asked for your phone number 📞🥰",
-        rightMsg: "Haha yes! Your cute shock when I asked for your number 😘",
-        wrongMsg: "Think back to that evening call! 😊"
+        answer: "With Love",
+        rightMsg: "With Love — watching it together made it extra special 🥰😘",
+        wrongMsg: "Close! Think about the movie we watched on our date 😭"
       },
       {
-        q: "Out of every smile, silly laugh, little fight, and quiet moment together, which one is my favourite?",
+        q: "Whenever you miss me, what is the sweetest thing you do?",
         options: [
-          "Every single moment with you is my favourite ❤️😘",
-          "Only when we eat snacks",
-          "Only on Mondays"
+          "Look at your picture and kiss you",
+          "Try to distract myself from thoughts of you",
+          "Read our old chats"
         ],
-        answer: "Every single moment with you is my favourite ❤️😘",
-        rightMsg: "Every second with you wins my heart forever 🫂",
-        wrongMsg: "Every moment with you is special to me, di Pondati ❤️"
+        answer: "Look at your picture and kiss you",
+        rightMsg: "Seeing my photo and kissing me — I feel it right here 🥰😘",
+        wrongMsg: "Ayyo! You know the sweetest answer 😉😭"
       },
       {
-        q: "What milestone of our love journey are we stepping into together on December 11, 2026?",
+        q: "Ammu, are you happy with me, living the way you love with me — am I the right one for you?",
         options: [
-          "Our 6th year together as Pondati & Jagan ♾️💖",
-          "Our 1st week together",
-          "Our 100th year together"
+          "Yes mama 🥹🫀🫴🏻",
+          "No mama 😭🥺",
+          "You're not the right one for me 😂"
         ],
-        answer: "Our 6th year together as Pondati & Jagan ♾️💖",
-        rightMsg: "Stepping into Year 6 together with all my love 🫂💕",
-        wrongMsg: "Count our years together — we're stepping into Year 6! 💖"
+        answer: "Yes mama 🥹🫀🫴🏻",
+        rightMsg: "Forever yours, Ammu — I'm always right here for you 🥰😘",
+        wrongMsg: "Don't break my heart like that, di Pondati 😭"
       }
     ];
+
+    function showEmojiReaction(isCorrect, message) {
+      reactionEmojiDisplay.textContent = isCorrect ? "🥰😘" : "😭";
+      quizFeedback.textContent = message;
+      emojiReactionBox.classList.add("show");
+    }
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -1182,7 +1275,6 @@
     }
 
     let currentQIndex = 0;
-    let correctCount = 0;
     let lockedOption = false;
 
     function renderQuestion() {
@@ -1190,11 +1282,12 @@
       const item = loveQuizQuestions[currentQIndex];
       const shuffledOptions = shuffleArray(item.options);
 
-      quizStepLabel.textContent = `Question ${currentQIndex + 1} of ${loveQuizQuestions.length}`;
-      quizScoreLabel.textContent = `Correct: ${correctCount} / ${loveQuizQuestions.length}`;
+      quizStepLabel.textContent = `🌹 Question ${currentQIndex + 1} 🧸`;
       quizQuestion.textContent = item.q;
       quizFeedback.textContent = "";
+      emojiReactionBox.classList.remove("show");
       quizOptions.innerHTML = "";
+      quizStage.classList.add("active");
 
       shuffledOptions.forEach((optText) => {
         const btn = document.createElement("button");
@@ -1213,23 +1306,30 @@
       if (selectedText === item.answer) {
         lockedOption = true;
         btnEl.classList.add("correct");
-        correctCount += 1;
-        quizScoreLabel.textContent = `Correct: ${correctCount} / ${loveQuizQuestions.length}`;
-        quizFeedback.textContent = item.rightMsg;
+        showEmojiReaction(true, item.rightMsg);
 
         setTimeout(() => {
-          currentQIndex += 1;
-          if (currentQIndex < loveQuizQuestions.length) {
+          const nextIndex = currentQIndex + 1;
+          if (nextIndex === loveQuizQuestions.length - 1) {
+            currentQIndex = nextIndex;
+            quizStage.classList.remove("active");
+            lastQuestionInterlude.classList.add("active");
+            setTimeout(() => {
+              lastQuestionInterlude.classList.remove("active");
+              renderQuestion();
+            }, 2000);
+          } else if (nextIndex < loveQuizQuestions.length) {
+            currentQIndex = nextIndex;
             renderQuestion();
           } else {
             quizStage.classList.remove("active");
             quizCompleteStage.classList.add("active");
           }
-        }, 850);
+        }, 1350);
       } else {
         btnEl.classList.add("wrong");
-        quizFeedback.textContent = item.wrongMsg;
-        setTimeout(() => btnEl.classList.remove("wrong"), 500);
+        showEmojiReaction(false, item.wrongMsg);
+        setTimeout(() => btnEl.classList.remove("wrong"), 650);
       }
     }
 
@@ -1240,13 +1340,11 @@
 
     proceedToQuizBtn.addEventListener("click", () => {
       quizDisclaimerStage.classList.remove("active");
-      quizStage.classList.add("active");
       currentQIndex = 0;
-      correctCount = 0;
       renderQuestion();
     });
 
-    // Dodging OK button after all 5 questions are answered right
+    // Dodging OK button after all questions are answered right
     let dodgeAttempts = 0;
     const maxDodges = 4;
 
@@ -1301,7 +1399,7 @@
       });
     });
 
-    // --- FLOATING PETALS ---
+    // --- FLOATING ROSE PETALS & TEDDY ACCENTS ---
     const canvas = document.getElementById("petalsCanvas");
     const ctx = canvas.getContext("2d");
     let petals = [];
@@ -1312,7 +1410,8 @@
     }
 
     function createPetals() {
-      const count = Math.min(36, Math.floor(window.innerWidth / 35));
+      const count = Math.min(38, Math.floor(window.innerWidth / 34));
+      const colors = ["#ff758f", "#ff9ebb", "#f6bd8c", "#ffd48c"];
       petals = Array.from({ length: count }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -1320,7 +1419,8 @@
         speedY: 0.5 + Math.random() * 1.1,
         drift: (Math.random() - 0.5) * 0.7,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.25 + Math.random() * 0.45
+        alpha: 0.25 + Math.random() * 0.45,
+        color: colors[Math.floor(Math.random() * colors.length)]
       }));
     }
 
@@ -1336,7 +1436,7 @@
         }
         ctx.save();
         ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = "#ff8fab";
+        ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.ellipse(p.x, p.y, p.r, p.r * 0.65, Math.sin(p.phase) * 0.6, 0, Math.PI * 2);
         ctx.fill();
