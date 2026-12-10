@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Love Anniversary, Ammu ❤️ | Jagan &amp; Meera</title>
+  <title>Happy Love Anniversary, Pondati🫀 ❤️ | Jagan &amp; Meera</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -46,7 +46,7 @@
       overflow: hidden;
     }
 
-    /* --- FRONT SURPRISE & QUIZ OVERLAY (ROSE & TEDDY BEAR THEME) --- */
+    /* --- FRONT SURPRISE & QUIZ OVERLAY --- */
     .surprise-overlay {
       position: fixed;
       inset: 0;
@@ -80,6 +80,43 @@
       width: 100%;
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.7), 0 0 36px rgba(255, 77, 125, 0.16);
       position: relative;
+    }
+
+    /* Top Love Banner Image on First Screen */
+    .top-love-banner {
+      width: min(100%, 340px);
+      height: 155px;
+      margin: 0 auto 0.9rem;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(246, 189, 140, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-love-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .top-love-fallback {
+      display: none;
+      font-size: 1.6rem;
+      color: var(--blush);
+      font-weight: 700;
+    }
+
+    .top-love-banner.img-missing img {
+      display: none;
+    }
+
+    .top-love-banner.img-missing .top-love-fallback {
+      display: inline-block;
     }
 
     .rose-teddy-row {
@@ -124,14 +161,15 @@
       margin-bottom: 1.25rem;
     }
 
+    /* Square Box Matching Screenshot */
     .gif-frame {
       width: 200px;
       height: 200px;
-      margin: 0 auto 1.35rem;
+      margin: 0 auto 0.55rem;
       border-radius: 24px;
       overflow: hidden;
-      border: 2px solid rgba(246, 189, 140, 0.45);
-      background: linear-gradient(145deg, rgba(255, 77, 125, 0.16), rgba(246, 189, 140, 0.14));
+      border: 1.5px solid rgba(246, 189, 140, 0.45);
+      background: linear-gradient(145deg, rgba(255, 77, 125, 0.14), rgba(56, 18, 37, 0.75));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -150,15 +188,22 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
       padding: 0.75rem;
       color: var(--blush);
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
     .gif-frame.broken img { display: none; }
     .gif-frame.broken .gif-fallback { display: flex; }
+
+    .square-caption {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--rose-soft);
+      margin-bottom: 1.25rem;
+    }
 
     .surprise-timer-wrap {
       margin-bottom: 0.5rem;
@@ -329,11 +374,11 @@
       color: #e6fff3;
     }
 
-    /* Emoji Reaction Box inside Quiz */
+    /* Image Reaction Box inside Quiz */
     .emoji-reaction-box {
       display: none;
       margin-top: 0.75rem;
-      padding: 0.9rem;
+      padding: 0.95rem;
       border-radius: 18px;
       background: rgba(246, 189, 140, 0.09);
       border: 1px solid rgba(246, 189, 140, 0.35);
@@ -350,17 +395,56 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    .reaction-emoji-display {
-      font-size: 3rem;
-      line-height: 1.25;
-      margin-bottom: 0.35rem;
-      display: inline-block;
-      animation: emojiPulse 0.85s ease infinite;
+    .reaction-media-wrap {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 0.55rem;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(246, 189, 140, 0.45);
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: reactionFloat 1.4s ease-in-out infinite;
     }
 
-    @keyframes emojiPulse {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.14) rotate(-4deg); }
+    .reaction-media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reaction-fallback {
+      display: none;
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+
+    .reaction-media-wrap.img-missing img {
+      display: none;
+    }
+
+    .reaction-media-wrap.img-missing .reaction-fallback {
+      display: inline-block;
+    }
+
+    .reaction-path-hint {
+      display: none;
+      font-size: 0.78rem;
+      color: var(--teddy);
+      margin-bottom: 0.35rem;
+      word-break: break-all;
+    }
+
+    .reaction-media-wrap.img-missing + .reaction-path-hint {
+      display: block;
+    }
+
+    @keyframes reactionFloat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
     }
 
     .quiz-feedback {
@@ -725,24 +809,37 @@
   <div class="surprise-overlay" id="surpriseOverlay" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
     <div class="surprise-box">
 
-      <!-- Stage 1: GIF + 5s Countdown -->
+      <!-- Stage 1: Top Love Image + Heart Image in Square Box + 5s Countdown -->
       <div id="introStage">
-        <div class="rose-teddy-row" aria-hidden="true">🌹🧸🌹</div>
-        <span class="surprise-tag">Rose &amp; Teddy Bear Surprise ✨</span>
-        <h2 class="surprise-title" id="surpriseTitle">To My Love, <span>Ammu</span> ❤️</h2>
+        <div class="top-love-banner" id="topLoveBanner">
+          <img
+            id="topLoveImg"
+            src="love.jpg"
+            alt="Love Banner"
+            onload="document.getElementById('topLoveBanner').classList.remove('img-missing');"
+            onerror="document.getElementById('topLoveBanner').classList.add('img-missing');"
+          />
+          <span class="top-love-fallback" aria-hidden="true">🌹🧸🌹</span>
+        </div>
+
+        <span class="surprise-tag">Love Anniversary Surprise ✨</span>
+        <h2 class="surprise-title" id="surpriseTitle">To My Love, <span>Pondati🫀</span> ❤️</h2>
         <p class="surprise-sub">Something special from Jagan is waiting inside...</p>
 
         <div class="gif-frame" id="gifFrame">
           <img
-            src="surprise.gif"
-            alt="Surprise Love GIF"
-            onerror="document.getElementById('gifFrame').classList.add('broken');"
+            id="squareHeartImg"
+            src="heart.jpg"
+            alt="Heart Image For Pondati🫀"
+            onload="document.getElementById('gifFrame').classList.remove('broken');"
+            onerror="if (!this.dataset.triedLove) { this.dataset.triedLove = '1'; this.src = 'love.jpg'; } else { document.getElementById('gifFrame').classList.add('broken'); }"
           />
           <div class="gif-fallback">
-            <span style="font-size: 2.6rem;">🌹🧸</span>
-            <span>Surprise For Ammu</span>
+            <span style="font-size: 2.6rem;">💖✨</span>
+            <span>Surprise For Pondati🫀</span>
           </div>
         </div>
+        <p class="square-caption">Every beat of my heart belongs to you, Pondati🫀 ❤️✨</p>
 
         <div class="surprise-timer-wrap" id="surpriseTimerWrap">
           <div class="surprise-timer-circle" id="surpriseCount">5</div>
@@ -758,7 +855,7 @@
       <div class="quiz-disclaimer-stage" id="quizDisclaimerStage">
         <div class="rose-teddy-row" aria-hidden="true">🌹🧸🌹</div>
         <span class="surprise-tag">Quick Disclaimer 😂</span>
-        <h3>Before We Start, Ammu...</h3>
+        <h3>Before We Start, Pondati🫀...</h3>
         <div class="quiz-disclaimer-card">
           <strong>Disclaimer:</strong> The upcoming quiz questions are <strong>only for fun</strong> ❤️! Don't take them too seriously—just smile, pick your answers, and enjoy a little playful test from your Jagan 🥰✨
         </div>
@@ -780,7 +877,11 @@
         <div class="quiz-options" id="quizOptions"></div>
 
         <div class="emoji-reaction-box" id="emojiReactionBox">
-          <div class="reaction-emoji-display" id="reactionEmojiDisplay">🥰😘</div>
+          <div class="reaction-media-wrap" id="reactionMediaWrap">
+            <img id="reactionImage" src="" alt="Quiz reaction" />
+            <span class="reaction-fallback" id="reactionFallback" aria-hidden="true">🥰😘</span>
+          </div>
+          <p class="reaction-path-hint" id="reactionPathHint"></p>
           <div class="quiz-feedback" id="quizFeedback"></div>
         </div>
       </div>
@@ -789,7 +890,7 @@
       <div class="quiz-complete-stage" id="quizCompleteStage">
         <div class="rose-teddy-row" aria-hidden="true">🌹🧸🌹</div>
         <span class="surprise-tag">Quiz Complete! 🎉</span>
-        <h3>Every Heartbeat Led Here, Ammu 💕</h3>
+        <h3>Every Heartbeat Led Here, Pondati🫀 💕</h3>
         <p id="dodgeHintText">Click OK below to open your anniversary surprise...</p>
         <button type="button" class="dodging-ok-btn" id="finalDodgeOkBtn">
           OK ❤️
@@ -814,11 +915,11 @@
           Happy Love Anniversary, <span>Di Pondati</span> 🫂💕🥹
         </h1>
         <p class="hero-subtitle">
-          For <strong>Meera</strong> — my Ammu, Pondati, My Heart, My Queen, Thangoo, Dii &amp; Bubu &mdash; from <strong>Jagan</strong>.
+          For <strong>Meera</strong> — my Pondati🫀, Pondati, My Heart, My Queen, Thangoo, Dii &amp; Bubu &mdash; from <strong>Jagan</strong>.
         </p>
 
         <div class="nickname-strip" id="nicknameStrip" aria-label="Nicknames for Meera">
-          <button type="button" class="nick-pill active" data-nick="Ammu">Ammu ❤️</button>
+          <button type="button" class="nick-pill active" data-nick="Pondati🫀">Pondati🫀 ❤️</button>
           <button type="button" class="nick-pill" data-nick="Pondati">Pondati 🫂</button>
           <button type="button" class="nick-pill" data-nick="My Heart">My Heart 🫀</button>
           <button type="button" class="nick-pill" data-nick="My Queen">My Queen 👑</button>
@@ -833,7 +934,7 @@
 
     <main class="container">
       <aside class="disclaimer-panel">
-        <strong>Disclaimer 😂:</strong> I have so much more to tell you, <span class="dynamic-nick">Ammu</span>, but I couldn't express everything properly through a message. When we meet, I'll tell you everything from my heart, okay, my Bubu? There's still a lot of love left to express! 🫂🫂❤️
+        <strong>Disclaimer 😂:</strong> I have so much more to tell you, <span class="dynamic-nick">Pondati🫀</span>, but I couldn't express everything properly through a message. When we meet, I'll tell you everything from my heart, okay, my Bubu? There's still a lot of love left to express! 🫂🫂❤️
       </aside>
 
       <section class="panel story-origin" id="origin">
@@ -877,7 +978,7 @@
             <span class="memory-badge">First Meet</span>
             <h3>Hand on My Shoulder</h3>
             <p>
-              <span class="dynamic-nick">Ammu</span> ❤️, I still remember the very first time we met. When you put your hand on my shoulder, I felt like I was flying in the sky.
+              <span class="dynamic-nick">Pondati🫀</span> ❤️, I still remember the very first time we met. When you put your hand on my shoulder, I felt like I was flying in the sky.
             </p>
           </article>
 
@@ -893,10 +994,10 @@
             <span class="memory-badge">Every Single Moment</span>
             <h3>No Single Favourite — Because Every Moment Wins</h3>
             <p>
-              <span class="dynamic-nick">Ammu</span>, these are some of the most beautiful memories I will cherish forever. Honestly, I don't have one particular favourite memory because every single moment I spend with you is special to me. Whether it's a small conversation, a silly laugh, a little fight, or simply being together, every second with you becomes a beautiful memory.
+              <span class="dynamic-nick">Pondati🫀</span>, these are some of the most beautiful memories I will cherish forever. Honestly, I don't have one particular favourite memory because every single moment I spend with you is special to me. Whether it's a small conversation, a silly laugh, a little fight, or simply being together, every second with you becomes a beautiful memory.
             </p>
             <p class="highlight-quote">
-              I don't need to choose my favourite memory, <span class="dynamic-nick">Ammu</span>, because every moment with you is my favourite. ❤️😘
+              I don't need to choose my favourite memory, <span class="dynamic-nick">Pondati🫀</span>, because every moment with you is my favourite. ❤️😘
             </p>
           </article>
         </div>
@@ -904,29 +1005,29 @@
 
       <section class="panel letter-section" id="letter">
         <p class="romantic-heading-note">🌹 A Letter From My Heart to Yours 🧸</p>
-        <h2>To My God-Gifted <span class="dynamic-nick">Ammu</span></h2>
+        <h2>To My God-Gifted <span class="dynamic-nick">Pondati🫀</span></h2>
 
         <div class="letter-body">
           <p>
-            <span class="dynamic-nick">Ammu</span>, nee enakku truly a God-gifted person di. ❤️ When I'm feeling low, you always stand by my side and give me the strength to move forward. From the day we started loving each other until now, you've been there for me through every situation, whether my decisions were right or wrong. <span class="dynamic-nick">Ammu</span>, I wish to have your love, care, and support throughout my life. I want you to stand beside me forever. 🫂🫀
+            <span class="dynamic-nick">Pondati🫀</span>, nee enakku truly a God-gifted person di. ❤️ When I'm feeling low, you always stand by my side and give me the strength to move forward. From the day we started loving each other until now, you've been there for me through every situation, whether my decisions were right or wrong. <span class="dynamic-nick">Pondati🫀</span>, I wish to have your love, care, and support throughout my life. I want you to stand beside me forever. 🫂🫀
           </p>
 
           <p>
-            There was a time when I had lost interest in living, but you came into my life and gave me a reason to smile again. Now, I have so many dreams, and one of my biggest wishes is to fulfil everything I've promised you and do everything that makes you happy, <span class="dynamic-nick">Ammu</span>. ❤️
+            There was a time when I had lost interest in living, but you came into my life and gave me a reason to smile again. Now, I have so many dreams, and one of my biggest wishes is to fulfil everything I've promised you and do everything that makes you happy, <span class="dynamic-nick">Pondati🫀</span>. ❤️
           </p>
 
           <p>
-            I know I've hurt you many times, <span class="dynamic-nick">Ammu</span>, and I'm genuinely sorry for all those moments. I promise you that I'll always try my best to keep you happy. I'll love you, understand you, respect you, and take care of you the way you deserve. I want to become a better person for myself and for us. I promise I'll always cherish you and never take your love for granted. 🫂❤️
+            I know I've hurt you many times, <span class="dynamic-nick">Pondati🫀</span>, and I'm genuinely sorry for all those moments. I promise you that I'll always try my best to keep you happy. I'll love you, understand you, respect you, and take care of you the way you deserve. I want to become a better person for myself and for us. I promise I'll always cherish you and never take your love for granted. 🫂❤️
           </p>
 
           <p>
-            <span class="dynamic-nick">Ammu</span>, don't ever feel low or lose hope. Don't stop believing in yourself. With all the efforts you're putting in, I'm sure you'll achieve everything you dream of. No matter what happens, I'll always be your biggest supporter and stand beside you. I'll be there to celebrate your happiness, hold your hand during difficult times, and remind you how special you are. I'll never leave your side, <span class="dynamic-nick">Ammu</span>. 🫂🧿
+            <span class="dynamic-nick">Pondati🫀</span>, don't ever feel low or lose hope. Don't stop believing in yourself. With all the efforts you're putting in, I'm sure you'll achieve everything you dream of. No matter what happens, I'll always be your biggest supporter and stand beside you. I'll be there to celebrate your happiness, hold your hand during difficult times, and remind you how special you are. I'll never leave your side, <span class="dynamic-nick">Pondati🫀</span>. 🫂🧿
           </p>
 
           <div class="care-box">
             <h3>My Care Note for My Thangoo</h3>
             <p>
-              And please, take good care of yourself, my Thangoo. Be happy, stay safe, and always be careful. Adjust your dress whenever needed, eat healthy food, get enough rest, and take care of your health. Don't stress yourself too much, okay? I want you to be healthy, happy, and peaceful always. Please follow everything I've told you, my dear <span class="dynamic-nick">Ammu</span>. You're so precious to me. 🫂🫀
+              And please, take good care of yourself, my Thangoo. Be happy, stay safe, and always be careful. Adjust your dress whenever needed, eat healthy food, get enough rest, and take care of your health. Don't stress yourself too much, okay? I want you to be healthy, happy, and peaceful always. Please follow everything I've told you, my dear <span class="dynamic-nick">Pondati🫀</span>. You're so precious to me. 🫂🫀
             </p>
           </div>
 
@@ -1180,13 +1281,30 @@
     const quizQuestion = document.getElementById("quizQuestion");
     const quizOptions = document.getElementById("quizOptions");
     const emojiReactionBox = document.getElementById("emojiReactionBox");
-    const reactionEmojiDisplay = document.getElementById("reactionEmojiDisplay");
+    const reactionMediaWrap = document.getElementById("reactionMediaWrap");
+    const reactionImage = document.getElementById("reactionImage");
+    const reactionFallback = document.getElementById("reactionFallback");
+    const reactionPathHint = document.getElementById("reactionPathHint");
     const quizFeedback = document.getElementById("quizFeedback");
 
     const quizCompleteStage = document.getElementById("quizCompleteStage");
     const dodgeHintText = document.getElementById("dodgeHintText");
     const finalDodgeOkBtn = document.getElementById("finalDodgeOkBtn");
     const mainSiteContent = document.getElementById("mainSiteContent");
+
+    // Local .jpg filenames inside the website folder on D: drive
+    const CORRECT_IMAGE_SRC = "hug.jpg";
+    const WRONG_BUBU_DUDU_SRC = "sad.jpg";
+
+    reactionImage.addEventListener("load", () => {
+      reactionMediaWrap.classList.remove("img-missing");
+      reactionPathHint.textContent = "";
+    });
+
+    reactionImage.addEventListener("error", () => {
+      reactionMediaWrap.classList.add("img-missing");
+      reactionPathHint.textContent = `Could not load "${reactionImage.getAttribute("src")}" from folder — check file name & extension.`;
+    });
 
     let introSeconds = 5;
     const introInterval = setInterval(() => {
@@ -1247,20 +1365,25 @@
         wrongMsg: "Ayyo! You know the sweetest answer 😉😭"
       },
       {
-        q: "Ammu, are you happy with me, living the way you love with me — am I the right one for you?",
+        q: "Pondati🫀, are you happy with me, living the way you love with me — am I the right one for you?",
         options: [
           "Yes mama 🥹🫀🫴🏻",
           "No mama 😭🥺",
           "You're not the right one for me 😂"
         ],
         answer: "Yes mama 🥹🫀🫴🏻",
-        rightMsg: "Forever yours, Ammu — I'm always right here for you 🥰😘",
+        rightMsg: "Forever yours, Pondati🫀 — I'm always right here for you 🥰😘",
         wrongMsg: "Don't break my heart like that, di Pondati 😭"
       }
     ];
 
-    function showEmojiReaction(isCorrect, message) {
-      reactionEmojiDisplay.textContent = isCorrect ? "🥰😘" : "😭";
+    function showImageReaction(isCorrect, message) {
+      const targetSrc = isCorrect ? CORRECT_IMAGE_SRC : WRONG_BUBU_DUDU_SRC;
+      reactionFallback.textContent = isCorrect ? "🥰😘" : "😭";
+      reactionImage.alt = isCorrect ? "Hug reaction for correct answer" : "Sad reaction for wrong answer";
+      reactionMediaWrap.classList.remove("img-missing");
+      reactionPathHint.textContent = "";
+      reactionImage.src = `${targetSrc}?v=${Date.now()}`;
       quizFeedback.textContent = message;
       emojiReactionBox.classList.add("show");
     }
@@ -1306,7 +1429,7 @@
       if (selectedText === item.answer) {
         lockedOption = true;
         btnEl.classList.add("correct");
-        showEmojiReaction(true, item.rightMsg);
+        showImageReaction(true, item.rightMsg);
 
         setTimeout(() => {
           const nextIndex = currentQIndex + 1;
@@ -1325,11 +1448,11 @@
             quizStage.classList.remove("active");
             quizCompleteStage.classList.add("active");
           }
-        }, 1350);
+        }, 1450);
       } else {
         btnEl.classList.add("wrong");
-        showEmojiReaction(false, item.wrongMsg);
-        setTimeout(() => btnEl.classList.remove("wrong"), 650);
+        showImageReaction(false, item.wrongMsg);
+        setTimeout(() => btnEl.classList.remove("wrong"), 750);
       }
     }
 
